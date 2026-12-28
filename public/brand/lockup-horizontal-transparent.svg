@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 480" width="1600" height="480">
+  <g fill="#082D5B" transform="translate(164.4 120) scale(2.4)">
+    <polygon points="8,50 50,8 70,28 50,28 28,50"/>
+    <polygon points="92,50 50,92 30,72 50,72 72,50"/>
+    <polygon points="50,39 61,50 50,61 39,50"/>
+  </g>
+  <g fill="none" stroke="#082D5B" stroke-width="6.8" stroke-linejoin="miter" stroke-miterlimit="6" transform="translate(444.55 152) scale(2.75)">
+    <path d="M 8 54 L 30 14 L 52 54"/>
+    <line x1="25" y1="41" x2="45" y2="41"/>
+    <path d="M 88 54 L 88 13.4 L 111 13.4 C 122 13.4 127 18.5 127 25.2 C 127 31.8 122 36.8 111 36.8 L 88 36.8"/>
+    <line x1="110" y1="36.8" x2="128" y2="54"/>
+    <path d="M 160 10 L 182 50 L 204 10"/>
+    <path d="M 274 13.4 L 240 13.4 L 240 50.6 L 274 50.6"/>
+    <line x1="240" y1="32" x2="268" y2="32"/>
+    <path d="M 312 54 L 312 15 L 350 49 L 350 10"/>
+  </g>
+</svg>

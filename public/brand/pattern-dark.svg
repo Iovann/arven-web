@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1280" width="1280" height="1280">
+  <defs>
+    <pattern id="arven-constellation" width="64" height="64" patternUnits="userSpaceOnUse">
+      <g fill="#FAFAF8">
+        <polygon points="16,11 21,16 16,21 11,16"/>
+        <polygon points="48,45.5 50.5,48 48,50.5 45.5,48"/>
+      </g>
+    </pattern>
+  </defs>
+  <rect width="1280" height="1280" fill="#082D5B"/>
+  <rect width="1280" height="1280" fill="url(#arven-constellation)" opacity="0.14"/>
+</svg>

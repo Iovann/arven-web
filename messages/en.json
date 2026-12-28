@@ -1,0 +1,66 @@
+{
+  "common": {
+    "appName": "ARVEN",
+    "tagline": "Understanding made visible.",
+    "skipToContent": "Skip to main content",
+    "retry": "Try again",
+    "goHome": "Back to home",
+    "loading": "Loading..."
+  },
+  "theme": {
+    "switchToLight": "Light",
+    "switchToDark": "Dark",
+    "ariaLabel": "Switch color theme"
+  },
+  "locale": {
+    "ariaLabel": "Switch language",
+    "en": "EN",
+    "fr": "FR"
+  },
+  "mastery": {
+    "not_mastered": "Not mastered",
+    "to_consolidate": "To consolidate",
+    "warm_understood": "Warm understood",
+    "arven_certified": "ARVEN Certified Mastery"
+  },
+  "health": {
+    "checking": "Checking API",
+    "online": "API connected",
+    "offline": "API offline"
+  },
+  "home": {
+    "kicker": "Frontend foundation",
+    "title": "Adaptive assessment workspace initialized.",
+    "description": "Standalone Next.js App Router foundation connected to the NestJS API via TanStack Query, styled with ARVEN Ink Blue tokens, automatic system theme, and automatic language detection.",
+    "stackHeading": "Architecture & Stack",
+    "stack": {
+      "framework": {
+        "label": "Framework",
+        "value": "Next.js 16 App Router · TypeScript strict"
+      },
+      "data": {
+        "label": "Server state",
+        "value": "TanStack Query v5 · NestJS envelope client"
+      },
+      "ui": {
+        "label": "Design system",
+        "value": "shadcn/ui · Tailwind v4 · 0px sharp geometry"
+      },
+      "preferences": {
+        "label": "System defaults",
+        "value": "Auto OS theme · Auto locale (/en default · /fr)"
+      }
+    },
+    "statusesHeading": "Official mastery statuses",
+    "statusesNote": "Only delayed cold transfer (D+7) grants ARVEN Certified Mastery."
+  },
+  "errors": {
+    "title": "Something went wrong.",
+    "description": "An unexpected error occurred. No personal data was logged."
+  },
+  "notFound": {
+    "kicker": "404",
+    "title": "Page not found.",
+    "description": "The page you requested does not exist or has been moved."
+  }
+}

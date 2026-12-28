@@ -1,0 +1,66 @@
+{
+  "common": {
+    "appName": "ARVEN",
+    "tagline": "La compréhension rendue visible.",
+    "skipToContent": "Aller au contenu principal",
+    "retry": "Réessayer",
+    "goHome": "Retour à l'accueil",
+    "loading": "Chargement..."
+  },
+  "theme": {
+    "switchToLight": "Clair",
+    "switchToDark": "Sombre",
+    "ariaLabel": "Basculer le thème clair ou sombre"
+  },
+  "locale": {
+    "ariaLabel": "Changer de langue",
+    "en": "EN",
+    "fr": "FR"
+  },
+  "mastery": {
+    "not_mastered": "Non maîtrisé",
+    "to_consolidate": "À consolider",
+    "warm_understood": "Compris à chaud",
+    "arven_certified": "Maîtrise certifiée ARVEN"
+  },
+  "health": {
+    "checking": "Vérification API",
+    "online": "API connectée",
+    "offline": "API hors ligne"
+  },
+  "home": {
+    "kicker": "Socle front-end",
+    "title": "Espace d'évaluation adaptative initialisé.",
+    "description": "Socle Next.js App Router autonome connecté à l'API NestJS via TanStack Query, habillé aux tokens ARVEN Ink Blue, avec détection automatique du thème système et de la langue.",
+    "stackHeading": "Architecture & Stack",
+    "stack": {
+      "framework": {
+        "label": "Framework",
+        "value": "Next.js 16 App Router · TypeScript strict"
+      },
+      "data": {
+        "label": "Données serveur",
+        "value": "TanStack Query v5 · Client enveloppe NestJS"
+      },
+      "ui": {
+        "label": "Système UI",
+        "value": "shadcn/ui · Tailwind v4 · Géométrie droite 0px"
+      },
+      "preferences": {
+        "label": "Préférences système",
+        "value": "Thème OS auto · Langue auto (/en défaut · /fr)"
+      }
+    },
+    "statusesHeading": "Statuts officiels de maîtrise",
+    "statusesNote": "Seul le transfert à froid (J+7) délivre la Maîtrise certifiée ARVEN."
+  },
+  "errors": {
+    "title": "Une erreur est survenue.",
+    "description": "Une erreur inattendue s'est produite. Aucune donnée personnelle n'a été journalisée."
+  },
+  "notFound": {
+    "kicker": "404",
+    "title": "Page introuvable.",
+    "description": "La page demandée n'existe pas ou a été déplacée."
+  }
+}
