@@ -57,7 +57,7 @@
 }
 
 :root {
-  /* ARVEN Ink Blue — Light Ivory (default) */
+  /* ARVEN Ink Blue - Light Ivory (default) */
   --radius: 0rem;
   --background: #FAFAF8;
   --foreground: #181A1F;
@@ -99,7 +99,7 @@
 }
 
 .dark {
-  /* ARVEN Ink Blue — Dark Charcoal (automatic OS preference or manual toggle) */
+  /* ARVEN Ink Blue - Dark Charcoal (automatic OS preference or manual toggle) */
   --radius: 0rem;
   --background: #121418;
   --foreground: #FAFAF8;

@@ -1,20 +1,21 @@
-# AGENTS.md — ARVEN Frontend (`web/`)
+# AGENTS.md - ARVEN Frontend (`web/`)
 
 Instructions for AI agents and humans working in `web/`. `CLAUDE.md` is a symlink to this file.
 
 **Scope.** `web/` is the standalone **Next.js 16 (App Router)** frontend for ARVEN, kept separate from the backends under `../core/` (`api/` NestJS 12 and `ai-engine/` FastAPI).
 
 **Sources of truth.**
-- Product: [`../core/ARVEN — Document de Référence & Vision Produit.md`](../core/ARVEN%20—%20Document%20de%20Référence%20%26%20Vision%20Produit.md) — if UI copy or flow diverges from spec, the spec wins.
-- Platform API contract: [`../core/api/AGENTS.md`](../core/api/AGENTS.md) — base prefix `/api/v1`, `{ statusCode, data }` envelope, `{ message, errors }` validation errors, cookies, `X-Request-Id`, `@Sse()`.
+- Product: [`../core/ARVEN — Document de Référence & Vision Produit.md`](../core/ARVEN%20—%20Document%20de%20Référence%20%26%20Vision%20Produit.md) - if UI copy or flow diverges from spec, the spec wins.
+- Platform API contract: [`../core/api/AGENTS.md`](../core/api/AGENTS.md) - base prefix `/api/v1`, `{ statusCode, data }` envelope, `{ message, errors }` validation errors, cookies, `X-Request-Id`, `@Sse()`.
 - Brand system: [`../BRANDING.md`](../BRANDING.md) and [`../core/.agents/skills/arven-brand/SKILL.md`](../core/.agents/skills/arven-brand/SKILL.md).
+- Visual direction: [`docs/design-direction.md`](docs/design-direction.md) - Quiet Minimalist aesthetic direction (Linear, Slash, Midday, Polar, Resend) paired with ARVEN Ink Blue.
 
 ---
 
 ## 1. Commands & Validation Gate
 
 ```bash
-nvm use                   # Node 22.21.1 (.nvmrc) — required for @rolldown native bindings
+nvm use                   # Node 22.21.1 (.nvmrc) - required for @rolldown native bindings
 pnpm install              # dependencies (pnpm only)
 pnpm dev                  # Next.js dev server on http://localhost:3001
 pnpm exec tsc --noEmit    # strict TypeScript check (strict + noUncheckedIndexedAccess + typedRoutes)
@@ -28,6 +29,11 @@ pnpm format               # Prettier on src/**/*.{ts,tsx,css}
 
 **Validation gate before marking anything done:**
 `pnpm exec tsc --noEmit && pnpm test && pnpm build`
+
+### Commit & Code Hygiene
+- Write Conventional Commits in English (`feat(scope): ...`, `fix(scope): ...`, `docs(scope): ...`, `test(scope): ...`, `chore(scope): ...`) using plain ASCII punctuation only.
+- Never use em-dashes in commit messages, code, comments, or JSDoc.
+- Never use emojis in commit messages, code, comments, JSDoc, or logs.
 
 ---
 
@@ -63,7 +69,7 @@ web/
 
 **Boundaries (strict):**
 1. **`src/app/[locale]/` stays thin.** Pages call `setRequestLocale(locale)`, compose feature exports, and prefetch queries on the server. Put business UI inside `src/features/<domain>/components/`.
-2. **Public barrel rule.** Import from `@/features/<domain>` — never deep-import internal files across sibling features.
+2. **Public barrel rule.** Import from `@/features/<domain>` - never deep-import internal files across sibling features.
 3. **Component-first reuse.** Extract any repeated UI pattern (2+ usages) into `src/features/<domain>/components/` or `src/components/shared/`.
 4. **Pure functions live outside JSX.** Move formatting, mapping, sorting, validation, and status helpers into `src/utils/` or `src/features/<domain>/utils/`.
 5. **Server-only guard.** Import `'server-only'` in any module that reads server secrets or private data.
@@ -93,11 +99,17 @@ web/
 - Always import `Link`, `redirect`, `usePathname`, `useRouter`, and `getPathname` from `@/i18n/navigation` (never from `next/link` or `next/navigation` for localized routes).
 - Strict TypeScript typing is enforced via `src/types/i18n.d.ts` (`AppConfig`) and `src/i18n/messages.spec.ts` asserts 100% key parity between `messages/en.json` and `messages/fr.json`.
 
-### 4.3 shadcn/ui & Clean Neo-Brutalist Ink Blue Tokens
-- Run `pnpm dlx shadcn@latest info --json` before adding or modifying UI primitives; inspect every added file under `src/components/ui/` and keep `rounded-none` (`--radius: 0rem`).
-- Use `border-strong`, `shadow-neo`, `shadow-neo-blue`, `active-neo`, and `gap-*` / `size-*` utilities (no `space-x-*` / `space-y-*`).
-- Embed ARVEN identity strictly via `@/components/brand` (`<ArvenSeal />`, `<ArvenWordmark />`, `<ArvenLockup />`, `<ArvenPattern />`, `P3` opacity `0.08–0.18`).
+### 4.3 shadcn/ui & Ink Blue Design System
+- Follow [`docs/design-direction.md`](docs/design-direction.md) for the evolving **Quiet Minimalist** visual direction (Linear, Slash, Midday, Polar, Resend) while migrating from the initial scaffold tokens.
+- Run `pnpm dlx shadcn@latest info --json` before adding or modifying UI primitives; inspect every added file under `src/components/ui/` and keep tokens aligned with `src/app/globals.css`.
+- Use `gap-*` / `size-*` utilities (no `space-x-*` / `space-y-*`). Current scaffold tokens (`border-strong`, `shadow-neo`, `shadow-neo-blue`, `active-neo`, `rounded-none`) are decoupled in `globals.css` for progressive transition toward hairline `1px` borders and flat surfaces.
+- Embed ARVEN identity strictly via `@/components/brand` (`<ArvenSeal />`, `<ArvenWordmark />`, `<ArvenLockup />`, `<ArvenPattern />`, `P3` opacity `0.08-0.18`).
 - Preserve the 4 official French mastery statuses verbatim in `messages/fr.json`: `Non maîtrisé`, `À consolider`, `Compris à chaud`, `Maîtrise certifiée ARVEN`.
+
+### 4.4 Motion & Micro-Interactions (`motion/react`)
+- Import Framer Motion primitives from `motion/react` (package `motion`) and reuse `@/lib/motion` tokens (`ARVEN_EASE`, `ARVEN_TRANSITION` `220 ms`, `ARVEN_SEAL_TRANSITION` `600 ms`, `fadeUpVariants`).
+- `<MotionConfig reducedMotion="user" transition={ARVEN_TRANSITION}>` wraps the app in `src/app/providers.tsx`; prefer `<MotionFade />` for subtle reveals in thin Server Component pages.
+- Apply interaction craft from `emil-design-eng` and `apple-design` (interruptible transitions, anchored `transform-origin`, crisp press feedback, accessible touch targets). **ARVEN visual identity always wins:** keep `0 px` sharp corners, matte Ivory/Charcoal surfaces, zero glassmorphism, and zero bouncy springs.
 
 ---
 
