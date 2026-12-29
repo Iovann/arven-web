@@ -7,7 +7,7 @@ Instructions for AI agents and humans working in `web/`. `CLAUDE.md` is a symlin
 **Sources of truth.**
 - Product: [`../core/ARVEN — Document de Référence & Vision Produit.md`](../core/ARVEN%20—%20Document%20de%20Référence%20%26%20Vision%20Produit.md) - if UI copy or flow diverges from spec, the spec wins.
 - Platform API contract: [`../core/api/AGENTS.md`](../core/api/AGENTS.md) - base prefix `/api/v1`, `{ statusCode, data }` envelope, `{ message, errors }` validation errors, cookies, `X-Request-Id`, `@Sse()`.
-- Brand system: [`../BRANDING.md`](../BRANDING.md) and [`../core/.agents/skills/arven-brand/SKILL.md`](../core/.agents/skills/arven-brand/SKILL.md).
+- Brand system: [`../BRANDING.md`](../BRANDING.md) and [`.agents/skills/arven-brand/SKILL.md`](.agents/skills/arven-brand/SKILL.md).
 - Visual direction: [`docs/design-direction.md`](docs/design-direction.md) - Quiet Minimalist aesthetic direction (Linear, Slash, Midday, Polar, Resend) paired with ARVEN Ink Blue.
 
 ---
