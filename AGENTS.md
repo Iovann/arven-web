@@ -109,7 +109,7 @@ web/
 ### 4.4 Motion & Micro-Interactions (`motion/react`)
 - Import Framer Motion primitives from `motion/react` (package `motion`) and reuse `@/lib/motion` tokens (`ARVEN_EASE`, `ARVEN_TRANSITION` `220 ms`, `ARVEN_SEAL_TRANSITION` `600 ms`, `fadeUpVariants`).
 - `<MotionConfig reducedMotion="user" transition={ARVEN_TRANSITION}>` wraps the app in `src/app/providers.tsx`; prefer `<MotionFade />` for subtle reveals in thin Server Component pages.
-- Reuse `<ArvenSealMotion />` (`reveal` | `loading` | `interactive`) and `<ArvenLoader />` (stepped `180deg` K4 rotation used in `src/app/[locale]/loading.tsx` and async states) from `@/components/brand`.
+- Reuse `<ArvenLockupMotion />` (one-shot K4 + W3 reveal), `<ArvenSealMotion />` (`reveal` | `loading` | `interactive`), and `<ArvenLoader />` (one-shot lockup reveal with a `1px` hairline rail in block mode; compact K4 seal with calm breathing core inline) from `@/components/brand`.
 - Apply interaction craft from `emil-design-eng` and `apple-design` (interruptible transitions, anchored `transform-origin`, crisp press feedback, accessible touch targets). **ARVEN visual identity always wins:** keep `0 px` sharp corners, matte Ivory/Charcoal surfaces, zero glassmorphism, and zero bouncy springs.
 
 ---

@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
   ARVEN_CORE_LOCK_ANGLE,
+  ARVEN_CORE_PULSE_DURATION,
   ARVEN_EASE,
   ARVEN_FOLD_OFFSET,
-  ARVEN_LOADER_PAUSE_DURATION,
-  ARVEN_LOADER_ROTATION_DURATION,
+  ARVEN_LOCKUP_FOLD_OFFSET,
+  ARVEN_RAIL_DURATION,
   ARVEN_SEAL_TRANSITION,
   ARVEN_TRANSITION,
   fadeUpVariants,
@@ -20,11 +21,12 @@ describe('ARVEN motion tokens', () => {
     expect(ARVEN_SEAL_TRANSITION.duration).toBe(0.6);
   });
 
-  it('defines canonical K4 fold offset, core lock angle, and loader cadence', () => {
+  it('defines canonical K4 fold offsets, core lock angle, and quiet loader cadence', () => {
     expect(ARVEN_FOLD_OFFSET).toBe(12);
+    expect(ARVEN_LOCKUP_FOLD_OFFSET).toBe(18);
     expect(ARVEN_CORE_LOCK_ANGLE).toBe(-45);
-    expect(ARVEN_LOADER_ROTATION_DURATION).toBe(0.6);
-    expect(ARVEN_LOADER_PAUSE_DURATION).toBe(0.45);
+    expect(ARVEN_RAIL_DURATION).toBe(1.65);
+    expect(ARVEN_CORE_PULSE_DURATION).toBe(2.0);
   });
 
   it('exposes restrained fade-up variants', () => {

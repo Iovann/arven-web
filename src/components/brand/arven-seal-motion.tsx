@@ -1,13 +1,11 @@
 'use client';
 
-import type { Easing } from 'motion/react';
 import { motion, useReducedMotion } from 'motion/react';
 import {
   ARVEN_CORE_LOCK_ANGLE,
+  ARVEN_CORE_PULSE_DURATION,
   ARVEN_EASE,
   ARVEN_FOLD_OFFSET,
-  ARVEN_LOADER_PAUSE_DURATION,
-  ARVEN_LOADER_ROTATION_DURATION,
   ARVEN_SEAL_TRANSITION,
   ARVEN_TRANSITION,
 } from '@/lib/motion';
@@ -21,10 +19,6 @@ const SEAL_CENTER_ORIGIN = {
   transformOrigin: '50px 50px',
   transformBox: 'view-box' as const,
 };
-
-const LOADER_STEP_DURATION = ARVEN_LOADER_ROTATION_DURATION + ARVEN_LOADER_PAUSE_DURATION;
-const LOADER_CYCLE_DURATION = LOADER_STEP_DURATION * 2;
-const LOADER_EASES: Easing[] = [ARVEN_EASE, 'linear', ARVEN_EASE, 'linear'];
 
 const UPPER_INTERACTIVE_VARIANTS = {
   rest: { x: 0, y: 0 },
@@ -43,6 +37,8 @@ const CORE_INTERACTIVE_VARIANTS = {
 
 /**
  * Animated canonical `K4 · Noyau de Preuve` seal with reduced-motion fallback.
+ * In `loading` mode, both folds stay completely still while only the central
+ * proof diamond breathes gently in opacity.
  *
  * @param props Component properties.
  * @returns An SVG seal element using the active `variant` animation.
@@ -53,6 +49,7 @@ export function ArvenSealMotion({
   label,
 }: ArvenSealMotionProps) {
   const shouldReduceMotion = useReducedMotion();
+
   const a11yProps = label
     ? ({ role: 'img', 'aria-label': label } as const)
     : ({ 'aria-hidden': true } as const);
@@ -70,20 +67,17 @@ export function ArvenSealMotion({
   if (variant === 'loading') {
     return (
       <svg viewBox="0 0 100 100" fill="currentColor" className={className} {...a11yProps}>
-        <motion.g
-          style={SEAL_CENTER_ORIGIN}
-          animate={{ rotate: [0, 180, 180, 360, 360] }}
+        <polygon points={UPPER_FOLD_POINTS} />
+        <polygon points={LOWER_FOLD_POINTS} />
+        <motion.polygon
+          points={CORE_POINTS}
+          animate={{ opacity: [1, 0.28, 1] }}
           transition={{
-            duration: LOADER_CYCLE_DURATION,
-            times: [0, 0.28, 0.5, 0.78, 1],
-            ease: LOADER_EASES,
+            duration: ARVEN_CORE_PULSE_DURATION,
+            ease: 'easeInOut',
             repeat: Infinity,
           }}
-        >
-          <polygon points={UPPER_FOLD_POINTS} />
-          <polygon points={LOWER_FOLD_POINTS} />
-          <polygon points={CORE_POINTS} />
-        </motion.g>
+        />
       </svg>
     );
   }

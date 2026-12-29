@@ -16,6 +16,16 @@ export interface ArvenSealMotionProps {
 }
 
 /**
+ * Props for {@link ArvenLockupMotion}.
+ */
+export interface ArvenLockupMotionProps {
+  /** Optional sizing and color utility classes. */
+  className?: string;
+  /** Accessible label. When omitted, the SVG is marked decorative (`aria-hidden`). */
+  label?: string;
+}
+
+/**
  * Preset dimensions for {@link ArvenLoader}.
  */
 export type ArvenLoaderSize = 'sm' | 'md' | 'lg';
@@ -24,11 +34,11 @@ export type ArvenLoaderSize = 'sm' | 'md' | 'lg';
  * Props for {@link ArvenLoader}.
  */
 export interface ArvenLoaderProps {
-  /** Visual size preset for the stepped 180-degree K4 seal. */
+  /** Visual size preset for the loader lockup or inline seal. */
   size?: ArvenLoaderSize;
-  /** Optional status text displayed beside or below the seal. */
+  /** Optional status text displayed beside or below the animated mark. */
   label?: string;
-  /** Renders seal and label horizontally when true. */
+  /** Renders the compact seal beside the label horizontally when true. */
   inline?: boolean;
   /** Optional container utility classes. */
   className?: string;

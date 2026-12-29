@@ -67,9 +67,9 @@ L'objectif n'est plus un néo-brutalisme bruyant (bordures épaisses `2px`, ombr
   - Sceau `K4 · Noyau de Preuve` : `600ms` (`ARVEN_SEAL_TRANSITION`).
 - Principes de craft (`emil-design-eng` et `apple-design`) : transitions interruptibles, `transform-origin` ancré, feedback tactile net. La retenue visuelle ARVEN reste prioritaire.
 - Primitives de marque réutilisables (`src/components/brand/`) :
-  - `<ArvenSealMotion variant="reveal" />` : convergence diagonale des deux plis (`-12, 12` et `12, -12`) puis verrouillage magnétique du noyau central (`-45deg -> 0deg`).
-  - `<ArvenSealMotion variant="loading" />` et `<ArvenLoader />` : rotation crantée de `180deg` par paliers avec courte pause calme (sans spinner circulaire générique), branchée sur `src/app/[locale]/loading.tsx`.
-  - `<ArvenSealMotion variant="interactive" />` : micro-réaction discrète au survol (écartement léger des plis et rotation douce du noyau à `45deg`).
+  - `<ArvenLockupMotion />` : révélation unique fidèle à la vidéo (guide diagonal 45°, convergence des deux plis `A`/`V`, verrouillage magnétique du noyau `-45deg -> 0deg`, glissement à gauche et tracé lettre par lettre de `ARVEN`). La marque reste ensuite immobile (zéro boucle, zéro spinner circulaire).
+  - `<ArvenSealMotion variant="reveal" | "loading" | "interactive" />` : déclinaison compacte du sceau `K4` (révélation unique avec verrouillage `-45deg -> 0deg`, respiration douce du noyau seul en `loading` compact, ou micro-réaction au survol).
+  - `<ArvenLoader />` : en mode bloc (branché sur `src/app/[locale]/loading.tsx`), combine `<ArvenLockupMotion />` immobile après son entrée avec un **rail capillaire `1px`** façon Linear/Vercel (`data-loader-indicator="rail"`) ; en mode `inline`, utilise le sceau compact `<ArvenSealMotion variant="loading" />`.
 
 ---
 
