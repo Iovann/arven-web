@@ -27,9 +27,9 @@ const WORDMARK_STROKES = [
   { id: 'n', letter: 4, d: 'M 312 54 L 312 15 L 350 49 L 350 10' },
 ] as const;
 
-const SEAL_CENTER_ORIGIN = {
-  transformOrigin: '50px 50px',
-  transformBox: 'view-box' as const,
+const CORE_CENTER_ORIGIN = {
+  transformBox: 'fill-box' as const,
+  transformOrigin: '50% 50%',
 };
 
 const SEAL_START_OFFSET_X = 214.8;
@@ -96,7 +96,7 @@ export function ArvenLockupMotion({
         <motion.g
           initial={{ x: SEAL_START_OFFSET_X }}
           animate={{ x: 0 }}
-          transition={{ duration: 0.58, delay: 1.45, ease: ARVEN_EASE }}
+          transition={{ duration: 0.58, delay: 1.7, ease: ARVEN_EASE }}
         >
           <motion.polygon
             points={UPPER_FOLD_POINTS}
@@ -112,10 +112,19 @@ export function ArvenLockupMotion({
           />
           <motion.polygon
             points={CORE_POINTS}
-            style={SEAL_CENTER_ORIGIN}
-            initial={{ scale: 0.6, rotate: ARVEN_CORE_LOCK_ANGLE, opacity: 0 }}
-            animate={{ scale: 1, rotate: 0, opacity: 1 }}
-            transition={{ duration: 0.45, delay: 1.0, ease: ARVEN_EASE }}
+            style={CORE_CENTER_ORIGIN}
+            initial={{ scale: 0.72, rotate: ARVEN_CORE_LOCK_ANGLE, opacity: 0 }}
+            animate={{
+              scale: [0.72, 1, 1],
+              opacity: [0, 1, 1],
+              rotate: [ARVEN_CORE_LOCK_ANGLE, ARVEN_CORE_LOCK_ANGLE, 0],
+            }}
+            transition={{
+              duration: 0.58,
+              delay: 1.02,
+              times: [0, 0.28, 1],
+              ease: ARVEN_EASE,
+            }}
           />
         </motion.g>
       </g>
@@ -136,7 +145,7 @@ export function ArvenLockupMotion({
             animate={{ pathLength: 1, opacity: 1 }}
             transition={{
               duration: 0.36,
-              delay: 1.92 + stroke.letter * 0.055,
+              delay: 2.15 + stroke.letter * 0.055,
               ease: ARVEN_EASE,
             }}
           />

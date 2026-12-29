@@ -15,9 +15,9 @@ const UPPER_FOLD_POINTS = '8,50 50,8 70,28 50,28 28,50';
 const LOWER_FOLD_POINTS = '92,50 50,92 30,72 50,72 72,50';
 const CORE_POINTS = '50,39 61,50 50,61 39,50';
 
-const SEAL_CENTER_ORIGIN = {
-  transformOrigin: '50px 50px',
-  transformBox: 'view-box' as const,
+const CORE_CENTER_ORIGIN = {
+  transformBox: 'fill-box' as const,
+  transformOrigin: '50% 50%',
 };
 
 const UPPER_INTERACTIVE_VARIANTS = {
@@ -105,7 +105,7 @@ export function ArvenSealMotion({
         />
         <motion.polygon
           points={CORE_POINTS}
-          style={SEAL_CENTER_ORIGIN}
+          style={CORE_CENTER_ORIGIN}
           variants={CORE_INTERACTIVE_VARIANTS}
           transition={ARVEN_TRANSITION}
         />
@@ -129,10 +129,19 @@ export function ArvenSealMotion({
       />
       <motion.polygon
         points={CORE_POINTS}
-        style={SEAL_CENTER_ORIGIN}
-        initial={{ scale: 0.7, rotate: ARVEN_CORE_LOCK_ANGLE, opacity: 0 }}
-        animate={{ scale: 1, rotate: 0, opacity: 1 }}
-        transition={{ duration: 0.45, delay: 0.32, ease: ARVEN_EASE }}
+        style={CORE_CENTER_ORIGIN}
+        initial={{ scale: 0.72, rotate: ARVEN_CORE_LOCK_ANGLE, opacity: 0 }}
+        animate={{
+          scale: [0.72, 1, 1],
+          opacity: [0, 1, 1],
+          rotate: [ARVEN_CORE_LOCK_ANGLE, ARVEN_CORE_LOCK_ANGLE, 0],
+        }}
+        transition={{
+          duration: 0.55,
+          delay: 0.32,
+          times: [0, 0.28, 1],
+          ease: ARVEN_EASE,
+        }}
       />
     </svg>
   );

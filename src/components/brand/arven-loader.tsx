@@ -70,7 +70,7 @@ export function ArvenLoader({
       <motion.div
         initial={{ opacity: shouldReduceMotion ? 1 : 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 0.45, delay: shouldReduceMotion ? 0 : 1.95, ease: ARVEN_EASE }}
+        transition={{ duration: 0.45, delay: shouldReduceMotion ? 0 : 2.2, ease: ARVEN_EASE }}
         className="relative h-px w-36 overflow-hidden bg-brand-ink/15"
       >
         {shouldReduceMotion ? (
