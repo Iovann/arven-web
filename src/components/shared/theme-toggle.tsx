@@ -34,7 +34,6 @@ export function ThemeToggle() {
       onClick={handleToggle}
       aria-label={t('ariaLabel')}
       aria-pressed={isDark}
-      className="border-strong"
     >
       {isDark ? (
         <SunIcon data-icon="inline-start" />

@@ -32,7 +32,7 @@ export function LocaleSwitcher() {
       disabled={isPending}
       onClick={handleSwitch}
       aria-label={t('ariaLabel')}
-      className="border-strong font-mono text-xs uppercase tracking-wider"
+      className="font-mono text-xs uppercase tracking-wider"
     >
       {t(activeLocale)}
     </Button>

@@ -69,9 +69,9 @@ Keep pattern fill opacity between **`0.08` and `0.18`** (default **`0.14`**) so 
 
 | Role | Font | Weights | Usage |
 |---|---|---|---|
-| Headings / display | **Manrope** | `700` / `800` | Titles, editorial statements (free optional accent: **Instrument Serif** reserved for Hero/certificate emphasis per `docs/design-direction.md`) |
-| Body / UI | **Inter** | `400` / `500` | Interface copy, documentation |
-| Data / states | **Geist Mono** | `400` / `500` | IDs, hashes, verification codes, status pills |
+| Display headings (`h1`, `h2`) | **Instrument Serif** | `400` (normal & italic) | Editorial hero headlines, section titles, certificates (`--font-display`) |
+| Body / UI / `h3` | **Inter** | `400` / `500` / `600` | Interface copy, buttons, dashboards, documentation (`--font-sans`, `--font-heading`) |
+| Data / states | **Geist Mono** | `400` / `500` | IDs, hashes, verification codes, status pills (`--font-mono`) |
 
 ## 4. Motion & Quiet Minimalist direction
 
@@ -82,7 +82,7 @@ Keep pattern fill opacity between **`0.08` and `0.18`** (default **`0.14`**) so 
   - `<ArvenLoader />`: block mode pairs `<ArvenLockupMotion />` with a **hairline `1px` Linear-style progress rail** (`data-loader-indicator="rail"`); inline mode uses `<ArvenSealMotion variant="loading" />` (calm breathing core opacity, zero spinning or looping lockup).
   - `<ArvenSealMotion />`: `reveal`, `loading` (compact calm core pulse), or `interactive` (subtle hover response).
 - **Reduced motion:** always honor `prefers-reduced-motion` with an instant static state.
-- **Quiet Minimalist restraint:** favor hairline `1px` borders, matte Ivory/Charcoal surfaces, generous whitespace, and monochrome/tonal hierarchy over heavy shadows, glassmorphism, neon effects, or flashy marketing visuals. Communicate *observed*, *interpreted*, and *recommended* states explicitly.
+- **Quiet Minimalist restraint:** favor hairline `1px` borders, subtle tactile micro-radius (`6px` controls / `8px` cards, `0px` structural page grids), matte Ivory/Charcoal surfaces, generous whitespace, and monochrome/tonal hierarchy over heavy shadows, glassmorphism, neon effects, or flashy marketing visuals. Communicate *observed*, *interpreted*, and *recommended* states explicitly.
 
 ## 5. Official asset & component pointers
 
@@ -103,5 +103,5 @@ Before shipping any branded UI, PDF, email, or asset:
 - [ ] K4 (`viewBox="0 0 100 100"`), W3 (`viewBox="0 0 364 64"`), and P3 (`64 x 64`, opacity `0.08-0.18`) match verbatim.
 - [ ] Horizontal lockup used whenever the name appears with the seal; K4 alone in square/round/compact slots.
 - [ ] Colors stick strictly to Ink Blue (`#082D5B`, `#E1E8F0`, `#2B2D33`, `#FAFAF8`, `#121418` dark UI canvas) with contrast `>= 4.5:1`.
-- [ ] Typography roles (`Manrope` / `Inter` / `Geist Mono`, optional `Instrument Serif` accents only) respected.
+- [ ] Typography roles (`Instrument Serif` for `h1`/`h2`, `Inter` for UI/body/`h3`, `Geist Mono` for data/states) respected.
 - [ ] Logo animations use `cubic-bezier(0.2, 0.6, 0.2, 1)`, centered `fill-box` core pivot, zero continuous spinning, and `prefers-reduced-motion` fallback.

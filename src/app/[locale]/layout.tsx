@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Geist_Mono, Inter, Manrope } from 'next/font/google';
+import { Geist_Mono, Instrument_Serif, Inter } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
@@ -13,10 +13,11 @@ const inter = Inter({
   weight: ['400', '500', '600'],
 });
 
-const manrope = Manrope({
-  variable: '--font-manrope',
+const instrumentSerif = Instrument_Serif({
+  variable: '--font-instrument-serif',
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+  weight: ['400'],
+  style: ['normal', 'italic'],
 });
 
 const geistMono = Geist_Mono({
@@ -73,7 +74,7 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       suppressHydrationWarning
-      className={`${inter.variable} ${manrope.variable} ${geistMono.variable} h-full`}
+      className={`${inter.variable} ${instrumentSerif.variable} ${geistMono.variable} h-full`}
     >
       <body className="flex min-h-full flex-col bg-background text-foreground antialiased">
         <NextIntlClientProvider locale={locale} messages={messages}>

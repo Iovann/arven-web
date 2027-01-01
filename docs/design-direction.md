@@ -1,6 +1,6 @@
 # Direction visuelle ARVEN (`web/`) - Quiet Minimalist
 
-**Statut :** Direction principale retenue (en cours d'exploration affinée sur les détails de rayon et de typographie).
+**Statut :** Direction officielle retenue et appliquée dans `src/app/globals.css` (trio `Instrument Serif` + `Inter` + `Geist Mono`, bordures `1px` capillaires, micro-rayon `6px`/`8px` sur les composants).
 
 ---
 
@@ -29,9 +29,9 @@ L'objectif n'est plus un néo-brutalisme bruyant (bordures épaisses `2px`, ombr
    - Jamais de grandes captures d'écran surchargées ni d'illustrations flashy.
 
 4. **Typographie droite, limpide et aérée**
-   - Sans-serif géométrique nette pour l'interface et la lecture.
-   - Mono tabulaire pour les chiffres, délais (`J+7`), compteurs et identifiants de preuve.
-   - Option 100% gratuite gardée en réserve : **Instrument Serif** (via `next/font/google`, licence SIL OFL) pour des accents éditoriaux ponctuels (mot d'emphase en Hero ou certificats) sans coût de licence. Toute la typographie passe par des variables CSS centralisées dans `src/app/globals.css`.
+   - **Instrument Serif** (`400`, normal et italique, via `next/font/google`, licence SIL OFL) : **grands titres éditoriaux uniquement** (`h1`, `h2`, `--font-display`, ou un mot d'emphase en italique).
+   - **Inter** (`400`, `500`, `600`) : tout le reste de l'interface (`h3`, boutons, navigation, textes courants, dashboards et sessions apprenants).
+   - **Geist Mono** (`400`, `500`) : chiffres tabulaires, dates, délais et identifiants de preuve.
 
 5. **Une seule idée par section et espace vide assumé**
    - Le vide crée le calme et guide l'attention.
@@ -73,9 +73,9 @@ L'objectif n'est plus un néo-brutalisme bruyant (bordures épaisses `2px`, ombr
 
 ---
 
-## Transition technique dans `web/`
+## État technique dans `web/`
 
-Les tokens CSS de `src/app/globals.css` sont découplés des composants. Au démarrage des premiers écrans produit (landing, authentification Magic Link, espace formateur, session d'évaluation), les primitives UI seront progressivement alignées sur cette direction Quiet Minimalist :
-- passage vers des bordures `1px` capillaires et suppression des ombres néo-brutalistes lourdes ;
-- décision finale sur le rayon des angles : `0px` architectural (façon grille stricte) ou micro-rayon tactile (`4px` à `6px`) sur les boutons, champs et badges ;
-- test éventuel de `--font-editorial` (`Instrument Serif`) uniquement sur les titres Hero ou les certificats.
+La migration vers Quiet Minimalist est appliquée dans `src/app/globals.css`, `src/app/[locale]/layout.tsx` et les primitives `src/components/ui/` :
+- bordures `1px` capillaires (`rgba(..., 0.10)`) et suppression définitive des utilitaires néo-brutalistes (`shadow-neo`, `shadow-neo-blue`, `active-neo`) ;
+- micro-rayon tactile sur les contrôles et cartes (`6px` boutons/badges, `8px` cartes) tout en gardant les grilles structurelles de page à `0px` ;
+- trio typographique actif : `Instrument Serif` (`--font-display` pour `h1`/`h2`), `Inter` (`--font-sans` / `--font-heading`) et `Geist Mono` (`--font-mono`).

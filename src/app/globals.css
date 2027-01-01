@@ -5,18 +5,18 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --radius: 0rem;
-  --radius-sm: 0rem;
-  --radius-md: 0rem;
-  --radius-lg: 0rem;
-  --radius-xl: 0rem;
-  --radius-2xl: 0rem;
-  --radius-3xl: 0rem;
-  --radius-4xl: 0rem;
+  --radius: 0.375rem;
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 6px);
+  --radius-2xl: calc(var(--radius) + 10px);
+  --radius-3xl: calc(var(--radius) + 14px);
+  --radius-4xl: calc(var(--radius) + 18px);
 
   --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-manrope), system-ui, -apple-system, sans-serif;
-  --font-heading: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-instrument-serif), Georgia, serif;
+  --font-heading: var(--font-inter), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
 
   --color-background: var(--background);
@@ -58,7 +58,7 @@
 
 :root {
   /* ARVEN Ink Blue - Light Ivory (default) */
-  --radius: 0rem;
+  --radius: 0.375rem;
   --background: #FAFAF8;
   --foreground: #181A1F;
   --card: #FFFFFF;
@@ -75,21 +75,19 @@
   --accent-foreground: #082D5B;
   --destructive: #B42318;
   --destructive-foreground: #FAFAF8;
-  --border: rgba(24, 26, 31, 0.16);
-  --border-strong: #181A1F;
-  --input: #181A1F;
+  --border: rgba(24, 26, 31, 0.10);
+  --border-strong: rgba(24, 26, 31, 0.22);
+  --input: rgba(24, 26, 31, 0.18);
   --ring: #082D5B;
   --brand-ink: #082D5B;
   --mist: #E1E8F0;
-  --shadow-hard: #181A1F;
-  --shadow-blue: #082D5B;
   --sidebar: #EEF2F7;
   --sidebar-foreground: #181A1F;
   --sidebar-primary: #082D5B;
   --sidebar-primary-foreground: #FAFAF8;
   --sidebar-accent: #E1E8F0;
   --sidebar-accent-foreground: #082D5B;
-  --sidebar-border: rgba(24, 26, 31, 0.16);
+  --sidebar-border: rgba(24, 26, 31, 0.10);
   --sidebar-ring: #082D5B;
   --chart-1: #082D5B;
   --chart-2: #2B4C7E;
@@ -100,66 +98,42 @@
 
 .dark {
   /* ARVEN Ink Blue - Dark Charcoal (automatic OS preference or manual toggle) */
-  --radius: 0rem;
+  --radius: 0.375rem;
   --background: #121418;
   --foreground: #FAFAF8;
-  --card: #161A21;
+  --card: #16181D;
   --card-foreground: #FAFAF8;
-  --popover: #161A21;
+  --popover: #16181D;
   --popover-foreground: #FAFAF8;
   --primary: #082D5B;
   --primary-foreground: #FAFAF8;
-  --secondary: #1A1E26;
+  --secondary: #1B1E24;
   --secondary-foreground: #FAFAF8;
-  --muted: #1A1E26;
+  --muted: #1B1E24;
   --muted-foreground: rgba(250, 250, 248, 0.72);
   --accent: #222834;
   --accent-foreground: #FAFAF8;
   --destructive: #F04438;
   --destructive-foreground: #FAFAF8;
-  --border: rgba(250, 250, 248, 0.16);
-  --border-strong: rgba(250, 250, 248, 0.82);
-  --input: rgba(250, 250, 248, 0.82);
+  --border: rgba(250, 250, 248, 0.10);
+  --border-strong: rgba(250, 250, 248, 0.22);
+  --input: rgba(250, 250, 248, 0.18);
   --ring: #E1E8F0;
   --brand-ink: #FAFAF8;
   --mist: #222834;
-  --shadow-hard: rgba(250, 250, 248, 0.76);
-  --shadow-blue: #082D5B;
-  --sidebar: #161A21;
+  --sidebar: #16181D;
   --sidebar-foreground: #FAFAF8;
   --sidebar-primary: #082D5B;
   --sidebar-primary-foreground: #FAFAF8;
   --sidebar-accent: #222834;
   --sidebar-accent-foreground: #FAFAF8;
-  --sidebar-border: rgba(250, 250, 248, 0.16);
+  --sidebar-border: rgba(250, 250, 248, 0.10);
   --sidebar-ring: #E1E8F0;
   --chart-1: #FAFAF8;
   --chart-2: #B9C8DC;
   --chart-3: #6C8BB6;
   --chart-4: #315685;
   --chart-5: #082D5B;
-}
-
-@utility shadow-neo {
-  box-shadow: 4px 4px 0 0 var(--shadow-hard);
-}
-
-@utility shadow-neo-blue {
-  box-shadow: 5px 5px 0 0 var(--shadow-blue);
-}
-
-@utility active-neo {
-  transition: transform 180ms cubic-bezier(0.2, 0.6, 0.2, 1),
-    box-shadow 180ms cubic-bezier(0.2, 0.6, 0.2, 1);
-
-  &:hover {
-    transform: translate(-1px, -1px);
-  }
-
-  &:active {
-    transform: translate(2px, 2px);
-    box-shadow: 2px 2px 0 0 var(--shadow-hard);
-  }
 }
 
 @utility border-strong {
@@ -178,10 +152,16 @@
   }
 
   h1,
-  h2,
-  h3 {
+  h2 {
     font-family: var(--font-display);
-    letter-spacing: -0.035em;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  h3 {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    letter-spacing: -0.015em;
   }
 
   ::selection {

@@ -14,7 +14,7 @@ export interface MasteryStatusBadgeProps {
 const TONE_CLASS_NAMES: Record<ReturnType<typeof getMasteryTone>, string> = {
   certified: 'border-primary bg-primary text-primary-foreground',
   warm: 'border-border-strong bg-secondary text-foreground',
-  consolidate: 'border-border-strong bg-card text-muted-foreground',
+  consolidate: 'border-border bg-card text-muted-foreground',
   none: 'border-border bg-background text-muted-foreground',
 };
 

@@ -46,14 +46,14 @@ web/
 └── src/
     ├── proxy.ts               # Next.js 16 request proxy: next-intl routing + security headers/CSP
     ├── app/
-    │   ├── globals.css        # Tailwind v4 tokens, ARVEN Ink Blue, 0px radius, Neo-Brutalist utilities
+    │   ├── globals.css        # Tailwind v4 tokens, ARVEN Ink Blue, Quiet Minimalist hairlines and micro-radius
     │   ├── icon.svg           # Canonical K4 app icon
     │   ├── providers.tsx      # Client leaf: ThemeProvider + QueryClientProvider + Toaster
     │   └── [locale]/          # Localized App Router pages (/en default, /fr)
     ├── components/
     │   ├── brand/             # Canonical K4, W3, lockup, P3 components
     │   ├── shared/            # Cross-feature reusable UI (ThemeToggle, LocaleSwitcher, status badges)
-    │   └── ui/                # shadcn/ui primitives (owned source, rounded-none, CSS tokens)
+    │   └── ui/                # shadcn/ui primitives (owned source, hairline borders, CSS tokens)
     ├── features/<domain>/     # Self-contained business module
     │   ├── api/               # <domain>.keys.ts + queryOptions / useQuery / useMutation hooks
     │   ├── components/        # Domain-specific reusable components
@@ -100,9 +100,10 @@ web/
 - Strict TypeScript typing is enforced via `src/types/i18n.d.ts` (`AppConfig`) and `src/i18n/messages.spec.ts` asserts 100% key parity between `messages/en.json` and `messages/fr.json`.
 
 ### 4.3 shadcn/ui & Ink Blue Design System
-- Follow [`docs/design-direction.md`](docs/design-direction.md) for the evolving **Quiet Minimalist** visual direction (Linear, Slash, Midday, Polar, Resend) while migrating from the initial scaffold tokens.
+- Follow [`docs/design-direction.md`](docs/design-direction.md) and [`.agents/skills/arven-brand/SKILL.md`](.agents/skills/arven-brand/SKILL.md) for the **Quiet Minimalist** visual direction (Linear, Slash, Midday, Polar, Resend).
 - Run `pnpm dlx shadcn@latest info --json` before adding or modifying UI primitives; inspect every added file under `src/components/ui/` and keep tokens aligned with `src/app/globals.css`.
-- Use `gap-*` / `size-*` utilities (no `space-x-*` / `space-y-*`). Current scaffold tokens (`border-strong`, `shadow-neo`, `shadow-neo-blue`, `active-neo`, `rounded-none`) are decoupled in `globals.css` for progressive transition toward hairline `1px` borders and flat surfaces.
+- Use hairline `1px` borders (`border-border`, optional `border-strong` for emphasis), flat matte surfaces, subtle tactile micro-radius (`6px` controls / `8px` cards, `0px` structural page grids), zero hard shadows, and `gap-*` / `size-*` utilities (no `space-x-*` / `space-y-*`).
+- Typography: `Instrument Serif` (`400`, normal/italic) for `h1`/`h2` editorial display (`--font-display`), `Inter` for `h3`, UI, and body copy (`--font-sans` / `--font-heading`), `Geist Mono` for data, timestamps, and status codes (`--font-mono`).
 - Embed ARVEN identity strictly via `@/components/brand` (`<ArvenSeal />`, `<ArvenWordmark />`, `<ArvenLockup />`, `<ArvenPattern />`, `P3` opacity `0.08-0.18`).
 - Preserve the 4 official French mastery statuses verbatim in `messages/fr.json`: `Non maîtrisé`, `À consolider`, `Compris à chaud`, `Maîtrise certifiée ARVEN`.
 
@@ -110,7 +111,7 @@ web/
 - Import Framer Motion primitives from `motion/react` (package `motion`) and reuse `@/lib/motion` tokens (`ARVEN_EASE`, `ARVEN_TRANSITION` `220 ms`, `ARVEN_SEAL_TRANSITION` `600 ms`, `fadeUpVariants`).
 - `<MotionConfig reducedMotion="user" transition={ARVEN_TRANSITION}>` wraps the app in `src/app/providers.tsx`; prefer `<MotionFade />` for subtle reveals in thin Server Component pages.
 - Reuse `<ArvenLockupMotion />` (one-shot K4 + W3 reveal), `<ArvenSealMotion />` (`reveal` | `loading` | `interactive`), and `<ArvenLoader />` (one-shot lockup reveal with a `1px` hairline rail in block mode; compact K4 seal with calm breathing core inline) from `@/components/brand`.
-- Apply interaction craft from `emil-design-eng` and `apple-design` (interruptible transitions, anchored `transform-origin`, crisp press feedback, accessible touch targets). **ARVEN visual identity always wins:** keep `0 px` sharp corners, matte Ivory/Charcoal surfaces, zero glassmorphism, and zero bouncy springs.
+- Apply interaction craft from `emil-design-eng` and `apple-design` (interruptible transitions, anchored `transform-origin`, crisp press feedback, accessible touch targets). **ARVEN visual identity always wins:** keep Quiet Minimalist hairline surfaces, matte Ivory/Charcoal palettes, zero glassmorphism, and zero bouncy springs.
 
 ---
 
