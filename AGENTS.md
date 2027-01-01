@@ -8,6 +8,7 @@ Instructions for AI agents and humans working in `web/`. `CLAUDE.md` is a symlin
 - Product: [`../core/ARVEN — Document de Référence & Vision Produit.md`](../core/ARVEN%20—%20Document%20de%20Référence%20%26%20Vision%20Produit.md) - if UI copy or flow diverges from spec, the spec wins.
 - Platform API contract: [`../core/api/AGENTS.md`](../core/api/AGENTS.md) - base prefix `/api/v1`, `{ statusCode, data }` envelope, `{ message, errors }` validation errors, cookies, `X-Request-Id`, `@Sse()`.
 - Brand system: [`../BRANDING.md`](../BRANDING.md) and [`.agents/skills/arven-brand/SKILL.md`](.agents/skills/arven-brand/SKILL.md).
+- Interaction craft: [`.agents/skills/apple-design/SKILL.md`](.agents/skills/apple-design/SKILL.md) and [`.agents/skills/emil-design-eng/SKILL.md`](.agents/skills/emil-design-eng/SKILL.md) - mandatory rules for micro-interactions, press feedback, interruptibility, and UI polish.
 - Visual direction: [`docs/design-direction.md`](docs/design-direction.md) - Quiet Minimalist aesthetic direction (Linear, Slash, Midday, Polar, Resend) paired with ARVEN Ink Blue.
 
 ---
@@ -108,10 +109,15 @@ web/
 - Preserve the 4 official French mastery statuses verbatim in `messages/fr.json`: `Non maîtrisé`, `À consolider`, `Compris à chaud`, `Maîtrise certifiée ARVEN`.
 
 ### 4.4 Motion & Micro-Interactions (`motion/react`)
+- **Mandatory craft gate:** read [`.agents/skills/apple-design/SKILL.md`](.agents/skills/apple-design/SKILL.md) and [`.agents/skills/emil-design-eng/SKILL.md`](.agents/skills/emil-design-eng/SKILL.md) before building or polishing interactive UI (buttons, links, tabs, popovers, dropdowns, modals, drawers, cards, forms, or transitions).
 - Import Framer Motion primitives from `motion/react` (package `motion`) and reuse `@/lib/motion` tokens (`ARVEN_EASE`, `ARVEN_TRANSITION` `220 ms`, `ARVEN_SEAL_TRANSITION` `600 ms`, `fadeUpVariants`).
 - `<MotionConfig reducedMotion="user" transition={ARVEN_TRANSITION}>` wraps the app in `src/app/providers.tsx`; prefer `<MotionFade />` for subtle reveals in thin Server Component pages.
 - Reuse `<ArvenLockupMotion />` (one-shot K4 + W3 reveal), `<ArvenSealMotion />` (`reveal` | `loading` | `interactive`), and `<ArvenLoader />` (one-shot lockup reveal with a `1px` hairline rail in block mode; compact K4 seal with calm breathing core inline) from `@/components/brand`.
-- Apply interaction craft from `emil-design-eng` and `apple-design` (interruptible transitions, anchored `transform-origin`, crisp press feedback, accessible touch targets). **ARVEN visual identity always wins:** keep Quiet Minimalist hairline surfaces, matte Ivory/Charcoal palettes, zero glassmorphism, and zero bouncy springs.
+- **Instant press feedback:** respond on pointer-down (`active:scale-[0.97]`, `100-150ms ease-out`), never wait for release.
+- **GPU properties only:** animate `transform` and `opacity`; never use `transition-all` / `transition: all` (always name properties explicitly) and never animate from `scale(0)` (start from `scale(0.95)`+ with `opacity: 0`).
+- **Interruptibility & triggers:** use critically damped springs (`bounce: 0`) or `ARVEN_EASE` so gestures stay interruptible; anchor popovers, menus, and tooltips to their trigger with `var(--transform-origin)`.
+- **Frequency & accessibility gates:** never animate high-frequency keyboard actions; ship `@media (hover: hover)` hover gating and `prefers-reduced-motion` fallbacks alongside every animation.
+- **ARVEN visual priority:** keep Quiet Minimalist hairline surfaces, matte Ivory/Charcoal palettes, zero glassmorphism, and zero bouncy springs.
 
 ---
 
